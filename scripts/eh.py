@@ -1,0 +1,43 @@
+import json
+EP = ("📖 Read the passage and answer Q1–8:\n\nEvery morning, Meera walked two kilometres to the village school where she taught. The path wound past mustard fields and a small pond where herons stood motionless, waiting for fish. Meera had once dreamed of working in a big city, but over the years she had come to love the quiet rhythm of village life. Her students, many of whom were the first in their families to attend school, arrived eager and curious. She often began her lessons outdoors, asking children to observe the sky, the soil and the birds before opening their books. 'Learning begins with wonder,' she would say. Parents who had once doubted the value of schooling now visited her to ask how their children could continue studying after Class 8.\n\n")
+HP = ("📖 गद्यांश पढ़कर प्रश्न 16–23 के उत्तर दीजिए:\n\nपेड़ हमारे जीवन का आधार हैं। वे हमें शुद्ध वायु, छाया, फल और लकड़ी देते हैं। पेड़ वर्षा लाने में भी सहायक होते हैं और मिट्टी को बहने से रोकते हैं। फिर भी मनुष्य अपने स्वार्थ के लिए पेड़ों को अंधाधुंध काट रहा है। इसके कारण प्रदूषण बढ़ रहा है और धरती का तापमान लगातार बढ़ता जा रहा है। यदि हम आने वाली पीढ़ियों को स्वस्थ जीवन देना चाहते हैं, तो हमें अधिक से अधिक पेड़ लगाने होंगे और उनकी देखभाल भी करनी होगी।\n\n")
+Q = [
+(EP+"Q1. Why did Meera often begin her lessons outdoors?", "To encourage children to observe and be curious", ["Because the classroom had no roof","To save time on the syllabus","To punish children who were late"], "The passage says she asked children to observe the sky, soil and birds: 'Learning begins with wonder.'"),
+("The phrase 'many of whom were the first in their families to attend school' suggests that:", "Schooling was new for many of these families", ["The students were very young","The school had just opened","The families lived far away"], "Being the first in the family to attend school means their parents and grandparents had not gone to school."),
+("The word 'motionless' means:", "Without any movement", ["Moving quickly","Making noise","Flying away"], "Motion = movement, -less = without. So motionless = still."),
+("The word OPPOSITE in meaning to 'eager' is:", "Reluctant", ["Keen","Excited","Curious"], "Eager = keen and enthusiastic. Reluctant = unwilling. That is the opposite."),
+("The change in the parents' attitude shows that:", "They had begun to value education", ["They wanted Meera to leave the village","They were unhappy with the school","They wanted their children to stop studying"], "They once doubted schooling and now ask how their children can study beyond Class 8."),
+("In 'The path wound past mustard fields', the word 'wound' means:", "Twisted and turned", ["Was injured","Was tied up","Was wrapped"], "Here 'wound' (rhymes with 'round') is the past tense of 'wind', meaning to follow a curving course."),
+("In 'She often began her lessons outdoors', the word 'often' is a/an:", "Adverb", ["Adjective","Noun","Preposition"], "'Often' tells us how frequently she began, so it modifies the verb. That makes it an adverb (of frequency)."),
+("The most suitable title for the passage is:", "A Teacher Who Sparked Wonder", ["Life in a Big City","Herons of the Village Pond","The Mustard Harvest"], "The passage is mainly about Meera and her way of teaching through wonder and observation."),
+("[English pedagogy] According to Krashen, language is acquired best when learners:", "Receive comprehensible input slightly above their current level", ["Memorise grammar rules","Are corrected for every mistake","Translate everything into their mother tongue"], "Krashen's Input Hypothesis (i+1): understandable input a little beyond the learner's current level."),
+("[English pedagogy] The best way to develop speaking skills in a class is through:", "Role play and group discussions", ["Copying from the blackboard","Silent reading","Dictation"], "Speaking develops when children get real chances to talk in meaningful situations."),
+("[English pedagogy] Remedial teaching is:", "Teaching that helps learners overcome specific learning difficulties", ["Teaching only the bright students","Extra homework as punishment","Teaching the next chapter in advance"], "Remedial teaching diagnoses a child's specific difficulty and then gives targeted help."),
+("[English pedagogy] Grammar is best taught:", "In context, through meaningful use of language", ["By memorising rules first","Through definitions only","Separately from reading and writing"], "Grammar learnt in context (inductively) is understood and used better than rules learnt in isolation."),
+("[English pedagogy] Reading a text quickly to get its general idea is called:", "Skimming", ["Scanning","Intensive reading","Loud reading"], "Skimming = reading for the gist. Scanning = searching for specific information, such as a date or name."),
+("[English pedagogy] Children in a class speak many different home languages. The teacher should treat this as:", "A resource for learning", ["A problem to be removed","A reason to punish children","A barrier to learning English"], "NCF 2005 treats multilingualism as a resource: build on the languages children already know."),
+("[English pedagogy] Which of these is a productive language skill?", "Writing", ["Listening","Reading","Understanding"], "Productive skills = speaking and writing. Receptive skills = listening and reading."),
+(HP+"प्रश्न 16. गद्यांश के अनुसार पेड़ मिट्टी को:", "बहने से रोकते हैं", ["उपजाऊ नहीं रहने देते","सूखा बना देते हैं","कठोर बना देते हैं"], "गद्यांश में लिखा है: 'पेड़ मिट्टी को बहने से रोकते हैं।'"),
+("'अंधाधुंध' शब्द का अर्थ है:", "बिना सोचे-समझे", ["धीरे-धीरे","सावधानी से","कभी-कभी"], "अंधाधुंध = बिना सोचे-समझे, बहुत अधिक मात्रा में।"),
+("गद्यांश के अनुसार पेड़ों की कटाई का परिणाम है:", "प्रदूषण और धरती के तापमान में वृद्धि", ["वर्षा में वृद्धि","मिट्टी का अधिक उपजाऊ होना","शुद्ध वायु में वृद्धि"], "'इसके कारण प्रदूषण बढ़ रहा है और धरती का तापमान लगातार बढ़ता जा रहा है।'"),
+("'स्वार्थ' शब्द का विलोम है:", "परमार्थ", ["स्वार्थी","लालच","लाभ"], "स्वार्थ = अपना हित; परमार्थ = दूसरों का हित।"),
+("'पीढ़ी' शब्द का बहुवचन है:", "पीढ़ियाँ", ["पीढ़ीयाँ","पीढ़ियों","पीढ़े"], "ई-कारांत स्त्रीलिंग शब्द: पीढ़ी → पीढ़ियाँ (जैसे नदी → नदियाँ)।"),
+("'प्रदूषण' शब्द में उपसर्ग है:", "प्र", ["प्रदू","दूष","ण"], "प्र (उपसर्ग) + दूषण = प्रदूषण।"),
+("गद्यांश का सबसे उपयुक्त शीर्षक है:", "पेड़: जीवन का आधार", ["वर्षा का महत्त्व","शहर का जीवन","मिट्टी के प्रकार"], "पूरा गद्यांश पेड़ों के महत्त्व और उन्हें बचाने के बारे में है।"),
+("'स्वस्थ जीवन' में 'स्वस्थ' शब्द है:", "विशेषण", ["संज्ञा","सर्वनाम","क्रिया"], "'स्वस्थ' संज्ञा 'जीवन' की विशेषता बताता है, इसलिए यह विशेषण है।"),
+("[हिंदी शिक्षणशास्त्र] बच्चे भाषा सबसे स्वाभाविक रूप से सीखते हैं:", "अपने परिवेश में भाषा के प्रयोग और बातचीत से", ["व्याकरण के नियम रटकर","केवल पाठ्यपुस्तक पढ़कर","शब्दों की वर्तनी बार-बार लिखकर"], "भाषा अर्जन परिवेश में सार्थक बातचीत और प्रयोग से स्वाभाविक रूप से होता है।"),
+("[हिंदी शिक्षणशास्त्र] पठन का मुख्य उद्देश्य है:", "पढ़ी गई सामग्री का अर्थ ग्रहण करना", ["शुद्ध उच्चारण करना","तेज़ गति से पढ़ना","पाठ को रटना"], "पढ़ना = अर्थ ग्रहण करना। उच्चारण और गति सहायक हैं, मुख्य उद्देश्य नहीं।"),
+("[हिंदी शिक्षणशास्त्र] कक्षा में बच्चों की मातृभाषा का:", "संसाधन के रूप में प्रयोग करना चाहिए", ["प्रयोग पूरी तरह वर्जित करना चाहिए","प्रयोग करने पर दंड देना चाहिए","केवल खेल के समय प्रयोग होना चाहिए"], "बहुभाषिकता एक संसाधन है; मातृभाषा से नई भाषा सीखने में मदद मिलती है।"),
+("[हिंदी शिक्षणशास्त्र] व्याकरण-शिक्षण की सबसे प्रभावी विधि है:", "आगमन विधि (उदाहरणों से नियम तक)", ["निगमन विधि (नियम से उदाहरण तक)","व्याख्यान विधि","रटंत विधि"], "आगमन विधि में बच्चे उदाहरणों से स्वयं नियम खोजते हैं: यह बाल-केंद्रित है।"),
+("[हिंदी शिक्षणशास्त्र] लेखन कौशल किस प्रकार का कौशल है?", "उत्पादक (अभिव्यक्तिपरक) कौशल", ["ग्रहणात्मक कौशल","निष्क्रिय कौशल","केवल श्रवण कौशल"], "बोलना और लिखना = उत्पादक/अभिव्यक्तिपरक कौशल; सुनना और पढ़ना = ग्रहणात्मक कौशल।"),
+("[हिंदी शिक्षणशास्त्र] सतत और व्यापक मूल्यांकन में भाषा का आकलन होना चाहिए:", "सुनने, बोलने, पढ़ने और लिखने — सभी कौशलों का", ["केवल लिखित परीक्षा से","केवल व्याकरण का","केवल वर्ष के अंत में"], "व्यापक = सभी भाषाई कौशल; सतत = पूरे वर्ष चलने वाला।"),
+("[हिंदी शिक्षणशास्त्र] कविता-शिक्षण का मुख्य उद्देश्य है:", "बच्चों को रसानुभूति (आनंद और भावों की अनुभूति) कराना", ["कवि का जीवन-परिचय याद कराना","शब्दार्थ रटाना","व्याकरण के नियम सिखाना"], "कविता का मुख्य उद्देश्य आनंद और भावों की अनुभूति (रसानुभूति) है।"),
+]
+assert len(Q)==30
+t = "ACBDCABDBCADAC" "B" "ACBDCABD" "CADBACB"
+assert len(t)==30
+rows=[];key=[]
+for i,(q,c,w,e) in enumerate(Q):
+    p="ABCD".index(t[i]); o=list(w); o.insert(p,c); rows.append([q]+o+[""]); key.append([t[i],e])
+json.dump({"rows":rows,"key":key},open("../data/eh.json","w"),ensure_ascii=False)
+from collections import Counter;print(Counter(t))
